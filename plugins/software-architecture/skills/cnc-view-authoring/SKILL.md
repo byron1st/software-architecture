@@ -47,7 +47,7 @@ When the user has not said what to include, follow these defaults. They are judg
   - EC2, k8s clusters, VPCs, Docker images, repos → elements of an allocation view. Keep them as a prop if needed (`prop runtime_env = "EKS"`)
   - People → draw the client app they use instead (SPA, mobile app, CLI)
 - **One connector type per mechanism** (HTTPS, gRPC, SQL, Event Bus, Call). Avoid generic types such as `uses` or `link`. Mark asynchronous ones with `styles { dash: dashed }` so they stand out in the picture.
-- **Role direction follows "who starts the interaction"**, not the direction data flows. An app that only reads a DB is still the `initiator`. In pub/sub the publisher is the initiator. This direction sets ELK's left-to-right layout flow.
+- **Role direction follows "who starts the interaction"**, not the direction data flows. An app that only reads a DB is still the `initiator`. In pub/sub the publisher is the initiator. This direction sets the layout flow, which runs from initiator to responder: left to right, or top to bottom when the diagram would come out wider than 2:1.
 - **Keep siblings at the same granularity.** Put finer elements inside a composite and connect them with `bind`.
 - **A port is an interface.** The operations of one API interface, whatever its form (HTTP, RPC, socket, or another), share one port and one connector. List those operations in that port's `desc`. Do not draw a port or a connector per path, method, message, or operation unless the user asks for that split.
 - **Common judgment calls**

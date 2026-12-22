@@ -1,9 +1,11 @@
 # C&C Diagram DSL grammar
 
+> English version of DiagramPad's [docs/DSL.md](https://github.com/byron1st/diagrampad-orca-plugin/blob/a7dcc1d79224a54f2e62b8dd49c818b410d171e4/docs/DSL.md), as of commit `a7dcc1d` (2026-12-22). DiagramPad's parser and that document are the source of truth. When they change, update this file and the commit above.
+
 Grammar reference for the text DSL that defines the structure of a C&C (Component-and-Connector) view. The DSL is the single source of truth for that structure. Its premises:
 
 - There are two notations: current (boxes, pills, ■ ports and ○ roles outside the boundary) and schematic (rectangles, chamfered polygons, pins and nets). Choosing a notation is the View layer's job; the DSL carries no notation information.
-- Layout is the output of ELK `layered`, used as is. The DSL has no layout hints such as position, port side, or order.
+- Layout is the output of ELK `layered`, used as is. The DSL has no layout hints such as direction, position, port side, or order. The renderer picks the flow direction from the aspect ratio of the result (section 7).
 - There is no type inheritance.
 - A role's direction (`initiator` / `responder`) must always be stated.
 
@@ -481,15 +483,21 @@ The View refers to structural elements by hierarchical path ID. Path IDs are bui
 
 ### ELK input
 
-The options are fixed values, not set by the DSL.
+The DSL sets none of the options. Only `elk.direction` is chosen, by the rule below; the rest are fixed values.
 
 | Option | Value |
 |---|---|
 | `elk.algorithm` | `layered` |
-| `elk.direction` | `RIGHT` |
+| `elk.direction` | `RIGHT`; `DOWN` when that result is wider than 2:1 |
 | `elk.edgeRouting` | `ORTHOGONAL` |
 | `elk.hierarchyHandling` | `INCLUDE_CHILDREN` |
 | `elk.portConstraints` | `FREE` |
+| `elk.layered.cycleBreaking.strategy` | `DEPTH_FIRST`, set on the root and on each composite node |
+| `elk.padding` (root) | 24 on all four sides (the same as the SVG margin) |
+
+The direction is chosen like this. The graph is first laid out with `RIGHT`, and the root's width and height, padding included, are read. If width > height × 2, the graph is laid out again with `DOWN` (top to bottom) and that result is used, whatever its own ratio. Otherwise, exactly 2:1 included, the `RIGHT` result is used as is. The direction does not depend on the theme, so light, dark, and exported diagrams have the same layout.
+
+A cycle with no link coming in from outside starts at the instance (component or connector) declared first in it. The same holds for a cycle inside a composite.
 
 The graph is built as follows:
 
@@ -498,11 +506,11 @@ The graph is built as follows:
 - An attachment is an edge whose direction comes from the role: **initiator role: port → role; responder role: role → port**. The graph therefore flows initiator component → connector → responder component.
 - A `bind` is an edge between the composite's hierarchical port and the inner port. If the outer port's outside attachments are all responder roles, it runs outside → inside; if all initiator roles, inside → outside. If the outer port has no attachments or both directions are mixed, the same test is applied to the inner port's attachments; if that still decides nothing, outside → inside.
 
-With `portConstraints` set to `FREE`, ELK picks each port's side from its edge directions: a port with only incoming edges sits on WEST, one with only outgoing edges on EAST. `FIXED_SIDE` and `FIXED_ORDER` are not used because they require `port.side` (and `port.index`) on every port.
+With `portConstraints` set to `FREE`, ELK picks each port's side from its edge directions: a port with only incoming edges sits on WEST under `RIGHT` and on NORTH under `DOWN`, and one with only outgoing edges on EAST under `RIGHT` and on SOUTH under `DOWN`. `FIXED_SIDE` and `FIXED_ORDER` are not used because they require `port.side` (and `port.index`) on every port.
 
 ## 8. Diagnostic codes
 
-A diagnostic has the form `{ severity, code, message, from, to }`, and messages are in Korean. If there is any error, no model is built and the screen keeps the last successful result. With warnings only, the model is built normally.
+A diagnostic has the form `{ severity, code, message, from, to }`, and messages are in English. If there is any error, no model is built and the screen keeps the last successful result. With warnings only, the model is built normally.
 
 | Code | Severity | Stage | Meaning |
 |---|---|---|---|

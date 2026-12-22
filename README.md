@@ -11,7 +11,14 @@ Agent skills for documenting, reconstructing, and verifying software architectur
 | `create-design-verification-skill` | Generates `verify-design-<system>` in your repository: the architecture drivers and decisions you confirmed, a C4 context view, and a runtime C&C view, plus a check of a proposed design against them | By name only |
 | `maintain-design-verification-skill` | Compares that generated skill with the code and asks you about each difference | By name only |
 
-The skills read each other, so install them together. The DSL is defined in [dsl.md](plugins/software-architecture/skills/cnc-view-authoring/references/dsl.md).
+The skills read each other, so install them together.
+
+## Documentation
+
+- [C&C views](docs/cnc-view.md): what a C&C view is, its concepts, and what belongs in one
+- [C&C Diagram DSL](plugins/software-architecture/skills/cnc-view-authoring/references/dsl.md): the grammar reference
+
+To edit `.cnc` files with a live preview, use [DiagramPad for Orca](https://github.com/byron1st/diagrampad-orca-plugin).
 
 ## Install
 
@@ -60,6 +67,7 @@ plugins/software-architecture/     # the plugin: everything a user installs
 .agents/plugins/marketplace.json   #   Codex
 .grok-plugin/marketplace.json
 .cursor-plugin/marketplace.json
+docs/                              # documentation, not installed with the plugin
 ```
 
 When you change the plugin:

@@ -1,6 +1,6 @@
 {
   "name": "software-architecture",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Document, reconstruct, and verify software architecture with C&C (Component-and-Connector) and context views.",
   "author": {
     "name": "Hwi Ahn",
