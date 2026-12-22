@@ -1,0 +1,19 @@
+{
+  "name": "software-architecture",
+  "version": "0.1.0",
+  "description": "Document, reconstruct, and verify software architecture with C&C (Component-and-Connector) and context views.",
+  "author": {
+    "name": "Hwi Ahn",
+    "url": "https://github.com/byron1st"
+  },
+  "homepage": "https://github.com/byron1st/software-architecture",
+  "repository": "https://github.com/byron1st/software-architecture",
+  "license": "MIT",
+  "keywords": [
+    "software-architecture",
+    "component-and-connector",
+    "c4-context",
+    "architecture-recovery",
+    "architecture-drivers"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "software-architecture",
+  "owner": {
+    "name": "Hwi Ahn"
+  },
+  "metadata": {
+    "description": "Document, reconstruct, and verify software architecture with C&C (Component-and-Connector) and context views."
+  },
+  "plugins": [
+    {
+      "name": "software-architecture",
+      "source": "./plugins/software-architecture",
+      "description": "Document, reconstruct, and verify software architecture with C&C (Component-and-Connector) and context views."
+    }
+  ]
+}
